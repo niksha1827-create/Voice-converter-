@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PersonOutline
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Tune
@@ -85,6 +86,8 @@ fun HistoryScreen(
     generationsState: UiState<List<VoiceGeneration>>,
     controls: HistoryUiState,
     playback: PlaybackState,
+    isGuestMode: Boolean,
+    onSignInWithGoogle: () -> Unit,
     onSearchChange: (String) -> Unit,
     onSelectFilter: (HistoryFilter) -> Unit,
     onPlay: (VoiceGeneration) -> Unit,
@@ -127,10 +130,53 @@ fun HistoryScreen(
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = stringResource(R.string.history_subtitle),
+                        text = stringResource(
+                            if (isGuestMode) R.string.history_subtitle_guest else R.string.history_subtitle
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+            }
+
+            if (isGuestMode) {
+                item(key = "history_guest_banner") {
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .border(
+                                1.dp,
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.32f),
+                                RoundedCornerShape(16.dp)
+                            )
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.PersonOutline,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                text = stringResource(R.string.history_guest_banner_body),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(
+                                onClick = onSignInWithGoogle,
+                                modifier = Modifier.testTag("history_guest_sign_in_button")
+                            ) {
+                                Text(stringResource(R.string.history_guest_sign_in))
+                            }
+                        }
+                    }
                 }
             }
 

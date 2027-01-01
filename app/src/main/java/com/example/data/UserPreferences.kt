@@ -16,7 +16,8 @@ data class StudioPreferences(
     val bgmTrackId: String = "fantasy_realm",
     val bgmVolume: Float = 0.28f,
     val languageCode: String = "auto",
-    val autoDucking: Boolean = true
+    val autoDucking: Boolean = true,
+    val guestMode: Boolean = false
 )
 
 class UserPreferences(private val context: Context) {
@@ -26,6 +27,7 @@ class UserPreferences(private val context: Context) {
         val BGM_VOLUME = floatPreferencesKey("bgm_volume")
         val LANGUAGE_CODE = stringPreferencesKey("language_code")
         val AUTO_DUCKING = booleanPreferencesKey("auto_ducking")
+        val GUEST_MODE = booleanPreferencesKey("guest_mode")
     }
 
     val studioPreferences: Flow<StudioPreferences> =
@@ -35,8 +37,14 @@ class UserPreferences(private val context: Context) {
                 bgmTrackId = prefs[Keys.BGM_TRACK_ID] ?: "fantasy_realm",
                 bgmVolume = (prefs[Keys.BGM_VOLUME] ?: 0.28f).coerceIn(0f, 1f),
                 languageCode = prefs[Keys.LANGUAGE_CODE] ?: "auto",
-                autoDucking = prefs[Keys.AUTO_DUCKING] ?: true
+                autoDucking = prefs[Keys.AUTO_DUCKING] ?: true,
+                guestMode = prefs[Keys.GUEST_MODE] ?: false
             )
+        }
+
+    val guestModeFlow: Flow<Boolean> =
+        context.studioPrefsDataStore.data.map { prefs ->
+            prefs[Keys.GUEST_MODE] ?: false
         }
 
     suspend fun saveVoice(voiceId: String) {
@@ -56,5 +64,9 @@ class UserPreferences(private val context: Context) {
 
     suspend fun saveAutoDucking(enabled: Boolean) {
         context.studioPrefsDataStore.edit { it[Keys.AUTO_DUCKING] = enabled }
+    }
+
+    suspend fun saveGuestMode(enabled: Boolean) {
+        context.studioPrefsDataStore.edit { it[Keys.GUEST_MODE] = enabled }
     }
 }

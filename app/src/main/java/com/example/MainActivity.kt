@@ -72,6 +72,7 @@ import com.example.audio.AudioExporter
 import com.example.audio.PlaybackController
 import com.example.audio.WavUtils
 import com.example.auth.AuthScreen
+import com.example.auth.onGoogleSignInClicked
 import com.example.auth.signOutUser
 import com.example.data.AiVoiceService
 import com.example.data.GenerationRepository
@@ -129,6 +130,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun KathaVoiceRoot() {
+    val context = LocalContext.current
+    val appContext = context.applicationContext
+    val scope = rememberCoroutineScope()
+    val preferences = remember(appContext) { UserPreferences(appContext) }
+    val persistedGuestMode by preferences.guestModeFlow.collectAsStateWithLifecycle(initialValue = false)
+
     var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
     DisposableEffect(Unit) {
         val listener = FirebaseAuth.AuthStateListener { auth ->
@@ -138,15 +145,32 @@ private fun KathaVoiceRoot() {
         onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
-    if (currentUser == null) {
-        AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
+    if (currentUser == null && !persistedGuestMode) {
+        AuthScreen(
+            onAuthSuccess = {
+                currentUser = Firebase.auth.currentUser
+                scope.launch { preferences.saveGuestMode(false) }
+            },
+            onContinueAsGuest = {
+                scope.launch { preferences.saveGuestMode(true) }
+            }
+        )
     } else {
-        val uid = currentUser!!.uid
+        val inGuestMode = currentUser == null
+        val uid = currentUser?.uid ?: "guest_local"
         val email = currentUser?.email
         key(uid) {
             AuthenticatedAppShell(
                 currentUserId = uid,
-                userEmail = email
+                userEmail = email,
+                isGuestMode = inGuestMode,
+                onExitGuestMode = {
+                    scope.launch { preferences.saveGuestMode(false) }
+                },
+                onGoogleUpgradeSuccess = {
+                    currentUser = Firebase.auth.currentUser
+                    scope.launch { preferences.saveGuestMode(false) }
+                }
             )
         }
     }
@@ -155,7 +179,10 @@ private fun KathaVoiceRoot() {
 @Composable
 private fun AuthenticatedAppShell(
     currentUserId: String,
-    userEmail: String?
+    userEmail: String?,
+    isGuestMode: Boolean,
+    onExitGuestMode: () -> Unit,
+    onGoogleUpgradeSuccess: () -> Unit
 ) {
     val context = LocalContext.current
     val appContext = context.applicationContext
@@ -163,7 +190,9 @@ private fun AuthenticatedAppShell(
     val snackbarHostState = remember { SnackbarHostState() }
     val credentialManager = remember(context) { CredentialManager.create(context) }
 
-    val repository = remember(currentUserId) { GenerationRepository(appContext) }
+    val repository = remember(currentUserId, isGuestMode) {
+        GenerationRepository(appContext, isGuestMode = isGuestMode)
+    }
     val aiVoiceService = remember(currentUserId) { AiVoiceService() }
     val preferences = remember(currentUserId) { UserPreferences(appContext) }
 
@@ -258,6 +287,18 @@ private fun AuthenticatedAppShell(
                 snackbarHostState.showSnackbar(e.localizedMessage ?: "Share failed.")
             }
         }
+    }
+
+    val triggerGoogleSignInFromGuest: () -> Unit = {
+        onGoogleSignInClicked(
+            context = context,
+            credentialManager = credentialManager,
+            onAuthSuccess = onGoogleUpgradeSuccess,
+            onAuthError = { msg ->
+                scope.launch { snackbarHostState.showSnackbar(msg) }
+            },
+            scope = scope
+        )
     }
 
     val hasMiniPlayer = playback.activeGenerationId != null
@@ -361,6 +402,7 @@ private fun AuthenticatedAppShell(
                         AppTab.STUDIO -> StudioScreen(
                             uiState = studioState,
                             userEmail = userEmail,
+                            isGuestMode = isGuestMode,
                             showNotifPrompt = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                                 !hasNotifPermission && !notifPromptDismissed,
                             onRequestNotifPermission = {
@@ -368,10 +410,15 @@ private fun AuthenticatedAppShell(
                                     notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                                 }
                             },
+                            onSignInWithGoogle = triggerGoogleSignInFromGuest,
                             onSignOut = {
                                 PlaybackController.stop(appContext)
                                 studioViewModel.stopBgmPreview()
-                                signOutUser(credentialManager, scope)
+                                if (isGuestMode) {
+                                    onExitGuestMode()
+                                } else {
+                                    signOutUser(credentialManager, scope)
+                                }
                             },
                             onTitleChange = studioViewModel::updateTitle,
                             onScriptChange = studioViewModel::updateScript,
@@ -415,6 +462,8 @@ private fun AuthenticatedAppShell(
                             generationsState = generationsState,
                             controls = historyControls,
                             playback = playback,
+                            isGuestMode = isGuestMode,
+                            onSignInWithGoogle = triggerGoogleSignInFromGuest,
                             onSearchChange = historyViewModel::updateSearch,
                             onSelectFilter = historyViewModel::selectFilter,
                             onPlay = historyViewModel::playGeneration,

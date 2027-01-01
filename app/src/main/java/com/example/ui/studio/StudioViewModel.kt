@@ -431,10 +431,15 @@ class StudioViewModel(
                         _uiState.update {
                             it.copy(
                                 generationStatus = GenerationStatus.Success(saved),
-                                lastMessage = if (saveResult.isSuccess) {
-                                    "Saved \"$resolvedTitle\" to your library."
-                                } else {
-                                    "Generated locally, but cloud sync failed: ${saveResult.exceptionOrNull()?.localizedMessage}"
+                                lastMessage = when {
+                                    saveResult.isSuccess && repository.isGuestMode ->
+                                        "Saved \"$resolvedTitle\" locally on this device."
+                                    saveResult.isSuccess ->
+                                        "Saved \"$resolvedTitle\" to your library."
+                                    repository.isGuestMode ->
+                                        "Generated, but local save failed: ${saveResult.exceptionOrNull()?.localizedMessage}"
+                                    else ->
+                                        "Generated locally, but cloud sync failed: ${saveResult.exceptionOrNull()?.localizedMessage}"
                                 }
                             )
                         }

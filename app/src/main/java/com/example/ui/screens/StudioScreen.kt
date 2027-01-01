@@ -94,8 +94,10 @@ import com.example.ui.studio.StudioUiState
 fun StudioScreen(
     uiState: StudioUiState,
     userEmail: String?,
+    isGuestMode: Boolean,
     showNotifPrompt: Boolean,
     onRequestNotifPermission: () -> Unit,
+    onSignInWithGoogle: () -> Unit,
     onSignOut: () -> Unit,
     onTitleChange: (String) -> Unit,
     onScriptChange: (String) -> Unit,
@@ -229,26 +231,61 @@ fun StudioScreen(
                                 expanded = showAccountMenu,
                                 onDismissRequest = { showAccountMenu = false }
                             ) {
-                                if (!userEmail.isNullOrBlank()) {
+                                if (isGuestMode) {
                                     DropdownMenuItem(
                                         text = {
-                                            Text(
-                                                userEmail,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
+                                            Column {
+                                                Text(
+                                                    text = stringResource(R.string.auth_guest_badge),
+                                                    style = MaterialTheme.typography.labelLarge,
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                                Text(
+                                                    text = stringResource(R.string.auth_guest_local_note),
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
                                         },
                                         onClick = { showAccountMenu = false },
                                         enabled = false
                                     )
-                                }
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.history_sign_out)) },
-                                    onClick = {
-                                        showAccountMenu = false
-                                        onSignOut()
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.auth_sign_in_google)) },
+                                        onClick = {
+                                            showAccountMenu = false
+                                            onSignInWithGoogle()
+                                        }
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.auth_exit_guest)) },
+                                        onClick = {
+                                            showAccountMenu = false
+                                            onSignOut()
+                                        }
+                                    )
+                                } else {
+                                    if (!userEmail.isNullOrBlank()) {
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    userEmail,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            },
+                                            onClick = { showAccountMenu = false },
+                                            enabled = false
+                                        )
                                     }
-                                )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.history_sign_out)) },
+                                        onClick = {
+                                            showAccountMenu = false
+                                            onSignOut()
+                                        }
+                                    )
+                                }
                             }
                         }
                     }

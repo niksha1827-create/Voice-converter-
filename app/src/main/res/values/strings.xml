@@ -10,11 +10,16 @@
     <string name="auth_tagline">Stories That Breathe</string>
     <string name="auth_subtitle">Craft natural, cinematic narration up to 5,000 characters with expressive voices and atmospheric music.</string>
     <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_continue_guest">Continue as Guest</string>
+    <string name="auth_or_divider">or</string>
+    <string name="auth_guest_badge">Guest Mode</string>
+    <string name="auth_guest_local_note">Guest mode saves audio on this device only.</string>
+    <string name="auth_exit_guest">Exit Guest Mode</string>
     <string name="auth_feature_chars">5,000 Chars</string>
     <string name="auth_feature_voices">6 Mood Voices</string>
     <string name="auth_feature_music">Ambient Scores</string>
     <string name="auth_feature_export">WAV Export</string>
-    <string name="auth_footer_note">Your generated narration history syncs securely to your Google account.</string>
+    <string name="auth_footer_note">Sign in with Google to sync history across devices, or continue as a guest on this device.</string>
 
     <!-- Studio -->
     <string name="studio_title">KathaVoice</string>
@@ -58,6 +63,9 @@
     <!-- History -->
     <string name="history_title">Library</string>
     <string name="history_subtitle">Saved narrations synced to your account</string>
+    <string name="history_subtitle_guest">Saved locally on this device (Guest Mode)</string>
+    <string name="history_guest_banner_body">Saved on this device only. Sign in with Google anytime to sync your library.</string>
+    <string name="history_guest_sign_in">Sign in</string>
     <string name="history_search_hint">Search titles or scripts…</string>
     <string name="history_empty_title">Your Story Archive Is Quiet</string>
     <string name="history_empty_body">Generate your first narration in the Studio to hear it here, replay in the background, or export WAV files.</string>
