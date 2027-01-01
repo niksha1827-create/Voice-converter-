@@ -1,0 +1,119 @@
+<resources>
+    <string name="app_name">KathaVoice</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_voices">Voices</string>
+    <string name="nav_history">History</string>
+
+    <!-- Auth -->
+    <string name="auth_tagline">Stories That Breathe</string>
+    <string name="auth_subtitle">Craft natural, cinematic narration up to 5,000 characters with expressive voices and atmospheric music.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_feature_chars">5,000 Chars</string>
+    <string name="auth_feature_voices">6 Mood Voices</string>
+    <string name="auth_feature_music">Ambient Scores</string>
+    <string name="auth_feature_export">WAV Export</string>
+    <string name="auth_footer_note">Your generated narration history syncs securely to your Google account.</string>
+
+    <!-- Studio -->
+    <string name="studio_title">KathaVoice</string>
+    <string name="studio_subtitle">AI Voice Studio</string>
+    <string name="studio_script_label">Your Script</string>
+    <string name="studio_script_hint">Write or paste your story, narration, or thoughts in Hindi, Hinglish, or English (up to 5,000 characters)…</string>
+    <string name="studio_title_hint">Story title (optional)</string>
+    <string name="studio_ai_assist">AI Script</string>
+    <string name="studio_clear">Clear</string>
+    <string name="studio_starter_label">Quick Starters</string>
+    <string name="studio_voice_section">Narrator Voice</string>
+    <string name="studio_voice_see_all">Explore All</string>
+    <string name="studio_music_section">Background Music</string>
+    <string name="studio_music_volume">Music Level</string>
+    <string name="studio_ducking_label">Auto-duck under voice</string>
+    <string name="studio_ducking_desc">Lowers music gently while speaking, swells in pauses</string>
+    <string name="studio_language_label">Language</string>
+    <string name="studio_generate_cta">Generate Voice</string>
+    <string name="studio_generating">Synthesizing…</string>
+    <string name="studio_preview_music">Preview Score</string>
+    <string name="studio_stop_preview">Stop Preview</string>
+    <string name="studio_style_direction">Style note (optional)</string>
+    <string name="studio_style_direction_hint">e.g. whisper softly at the end, dramatic pauses</string>
+    <string name="studio_char_limit_error">Script cannot exceed 5,000 characters.</string>
+    <string name="studio_empty_script_error">Please write or pick a script first.</string>
+    <string name="studio_ai_sheet_title">AI Script Assistant</string>
+    <string name="studio_ai_prompt_hint">Describe your story idea, scene, or mood…</string>
+    <string name="studio_ai_generate_story">Write Story</string>
+    <string name="studio_ai_enhance_script">Enhance Narration</string>
+    <string name="studio_ai_working">Crafting your story…</string>
+
+    <!-- Voices -->
+    <string name="voices_title">Voice Sanctuary</string>
+    <string name="voices_subtitle">Choose a distinct vocal personality matched with atmospheric scoring.</string>
+    <string name="voices_use_voice">Select Voice</string>
+    <string name="voices_selected">Active</string>
+    <string name="voices_sample_line">Sample Line</string>
+    <string name="voices_scores_title">Atmospheric Scores</string>
+    <string name="voices_scores_subtitle">Original harmonic beds mixed cleanly into your voice and exported WAV files.</string>
+
+    <!-- History -->
+    <string name="history_title">Library</string>
+    <string name="history_subtitle">Saved narrations synced to your account</string>
+    <string name="history_search_hint">Search titles or scripts…</string>
+    <string name="history_empty_title">Your Story Archive Is Quiet</string>
+    <string name="history_empty_body">Generate your first narration in the Studio to hear it here, replay in the background, or export WAV files.</string>
+    <string name="history_empty_cta">Open Studio</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_favorites">Favorites</string>
+    <string name="history_action_load">Edit Script</string>
+    <string name="history_action_export">Export</string>
+    <string name="history_action_share">Share</string>
+    <string name="history_action_remix">Remix BGM</string>
+    <string name="history_action_rename">Rename</string>
+    <string name="history_action_delete">Delete</string>
+    <string name="history_missing_file">Audio file is not stored on this device. Tap Edit Script to regenerate it.</string>
+    <string name="history_sign_out">Sign out</string>
+    <string name="history_delete_confirm_title">Delete Narration?</string>
+    <string name="history_delete_confirm_body">This removes the entry from your history and deletes its saved audio files on this device.</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+
+    <!-- Export -->
+    <string name="export_sheet_title">Export Audio</string>
+    <string name="export_mixed_title">Voice + Background Music</string>
+    <string name="export_mixed_desc">Mastered WAV mix ready for YouTube, podcasts, and reels</string>
+    <string name="export_voice_title">Voice Only (Dry)</string>
+    <string name="export_voice_desc">Clean narration WAV without background music</string>
+    <string name="export_save_device">Save to Device</string>
+    <string name="export_save_music">Save to Music/KathaVoice</string>
+    <string name="export_share">Share Audio File</string>
+    <string name="export_success">Saved to %1$s</string>
+    <string name="export_failed">Export failed: %1$s</string>
+
+    <!-- Playback -->
+    <string name="player_now_playing">Now Playing</string>
+    <string name="player_bg_active">Background Playback Ready</string>
+    <string name="player_channel_name">KathaVoice Playback</string>
+    <string name="player_channel_desc">Controls for background narration playback</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_stop">Stop</string>
+    <string name="cd_rewind_10">Rewind 10 seconds</string>
+    <string name="cd_forward_10">Forward 10 seconds</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_hero_banner">Atmospheric audio storytelling studio</string>
+    <string name="cd_empty_history">Brass studio microphone waiting for narration</string>
+    <string name="cd_voice_art">Voice mood artwork</string>
+    <string name="cd_speed">Playback speed</string>
+    <string name="cd_account">Account options</string>
+    <string name="cd_notification_permission">Notification permission banner</string>
+    <string name="notif_rationale">Enable notifications to control background playback from the lock screen.</string>
+    <string name="notif_enable">Enable</string>
+
+    <!-- Remix -->
+    <string name="remix_sheet_title">Remix Background Music</string>
+    <string name="remix_apply">Save New Mix</string>
+    <string name="remix_working">Re-mixing audio…</string>
+</resources>

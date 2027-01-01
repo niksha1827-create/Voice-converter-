@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "VoiceGeneration": {
+      "title": "VoiceGeneration",
+      "description": "Metadata for a user-generated text-to-speech narration and background music mix stored locally on device.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title for the generated narration (1-120 chars)."
+        },
+        "scriptText": {
+          "type": "string",
+          "description": "Input narration script text up to 5000 characters."
+        },
+        "voiceId": {
+          "type": "string",
+          "description": "Selected KathaVoice persona identifier."
+        },
+        "voiceName": {
+          "type": "string",
+          "description": "Display name of the selected voice persona."
+        },
+        "voiceStyle": {
+          "type": "string",
+          "enum": ["FANTASY", "MYSTERIOUS", "WARM", "LOGICAL", "MYTHIC", "LIVELY"],
+          "description": "Narration mood category matching the voice style."
+        },
+        "languageCode": {
+          "type": "string",
+          "description": "Language hint used during voice synthesis."
+        },
+        "bgmTrackId": {
+          "type": "string",
+          "description": "Background music track identifier or 'none'."
+        },
+        "bgmVolume": {
+          "type": "number",
+          "description": "Mixed background music volume ratio between 0.0 and 1.0."
+        },
+        "durationMs": {
+          "type": "integer",
+          "description": "Duration of the generated audio file in milliseconds."
+        },
+        "charCount": {
+          "type": "integer",
+          "description": "Character count of scriptText (1-5000)."
+        },
+        "mixedFileName": {
+          "type": "string",
+          "description": "Local WAV file name for the voice + background music mix."
+        },
+        "voiceFileName": {
+          "type": "string",
+          "description": "Local WAV file name for the dry voice-only narration."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the user bookmarked this narration as a favorite."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "scriptText",
+        "voiceId",
+        "voiceName",
+        "voiceStyle",
+        "languageCode",
+        "bgmTrackId",
+        "bgmVolume",
+        "durationMs",
+        "charCount",
+        "mixedFileName",
+        "voiceFileName",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/generations/{generationId}": {
+      "schema": { "$ref": "#/entities/VoiceGeneration" },
+      "description": "Per-user saved history of generated text-to-speech narrations."
+    }
+  }
+}

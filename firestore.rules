@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidGeneration(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.scriptText is string && data.scriptText.size() >= 1 && data.scriptText.size() <= 5000 &&
+        data.voiceId is string && data.voiceId.size() >= 1 && data.voiceId.size() <= 64 &&
+        data.voiceName is string && data.voiceName.size() >= 1 && data.voiceName.size() <= 64 &&
+        data.voiceStyle in ['FANTASY', 'MYSTERIOUS', 'WARM', 'LOGICAL', 'MYTHIC', 'LIVELY'] &&
+        data.languageCode is string && data.languageCode.size() >= 1 && data.languageCode.size() <= 24 &&
+        data.bgmTrackId is string && data.bgmTrackId.size() >= 1 && data.bgmTrackId.size() <= 64 &&
+        data.bgmVolume is number && data.bgmVolume >= 0 && data.bgmVolume <= 1 &&
+        data.durationMs is int && data.durationMs >= 0 && data.durationMs <= 3600000 &&
+        data.charCount is int && data.charCount >= 1 && data.charCount <= 5000 &&
+        data.mixedFileName is string && data.mixedFileName.size() >= 1 && data.mixedFileName.size() <= 180 &&
+        data.voiceFileName is string && data.voiceFileName.size() >= 1 && data.voiceFileName.size() <= 180 &&
+        data.favorite is bool &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/generations/{generationId} {
+      allow get: if isOwner(userId) && isValidId(generationId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(generationId) &&
+        incoming().keys().hasAll([
+          'userId', 'title', 'scriptText', 'voiceId', 'voiceName', 'voiceStyle',
+          'languageCode', 'bgmTrackId', 'bgmVolume', 'durationMs', 'charCount',
+          'mixedFileName', 'voiceFileName', 'favorite', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'title', 'scriptText', 'voiceId', 'voiceName', 'voiceStyle',
+          'languageCode', 'bgmTrackId', 'bgmVolume', 'durationMs', 'charCount',
+          'mixedFileName', 'voiceFileName', 'favorite', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidGeneration(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(generationId) &&
+        isValidGeneration(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'favorite', 'bgmTrackId', 'bgmVolume', 'mixedFileName', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(generationId);
+    }
+  }
+}

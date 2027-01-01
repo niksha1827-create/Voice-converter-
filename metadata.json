@@ -1,0 +1,8 @@
+{
+  "name": "Remix VoiceCraft AI Storyteller",
+  "description": "Generate hyper-realistic fantasy voices with background music, save history, play in background, and export up to 5000 characters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
